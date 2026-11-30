@@ -400,6 +400,7 @@ function cfd_research_migration_proposal_form($form, &$form_state, $no_js_use = 
 		//'#date_increment' => 0,
 		//'#minDate' => '+0',
 		'#date_year_range' => '0 : +1',
+		'#datepicker_options' => array('maxDate' => '', 'minDate' => 0),
 		'#required' => TRUE
 	);
 	$form['term_condition'] = array(
@@ -542,10 +543,14 @@ function cfd_research_migration_proposal_form_validate($form, &$form_state)
 		form_set_error('solver_used_text', t('Solver used cannot be empty'));
 	}
 	}
-	if(strtotime(date($form_state['values']['expected_date_of_completion'])) < time())
-	{
-		form_set_error('expected_date_of_completion', t('Completion date should not be earlier than proposal date'));
-	}
+	// if(strtotime(date($form_state['values']['expected_date_of_completion'])) < time())
+	// {
+	// 	form_set_error('expected_date_of_completion', t('Completion date should not be earlier than proposal date'));
+	// }
+	$expectedCompletionDate = $form_state['values']['expected_date_of_completion'] ?? NULL;
+if (is_string($expectedCompletionDate) && strtotime($expectedCompletionDate) < strtotime('today')) {
+    form_set_error('expected_date_of_completion', t('Completion date should not be earlier than proposal date'));
+}
 
 	if ($form_state['values']['how_did_you_know_about_project'] == 'Others')
 	{
